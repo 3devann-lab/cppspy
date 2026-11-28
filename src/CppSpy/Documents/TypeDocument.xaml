@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="CppSpy.App.Documents.TypeDocument" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="clr-namespace:CppSpy.App.Controls" xmlns:documents="clr-namespace:CppSpy.App.Documents">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Padding="10,5" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+      <DockPanel LastChildFill="False">
+        <TextBlock Name="Info" VerticalAlignment="Center" FontWeight="SemiBold" DockPanel.Dock="Left" Margin="0,0,16,0" />
+        <ToggleButton Name="CsBtn" DockPanel.Dock="Left" Content="C#" Padding="10,2" Margin="0,0,3,0" ToolTip="Recovered C#" Checked="OnDialectChanged" />
+        <ToggleButton Name="CppBtn" DockPanel.Dock="Left" Content="C++" Padding="10,2" ToolTip="The type as the C++ Unity's IL2CPP generates" Checked="OnDialectChanged" />
+        <ToggleButton Name="AnnotToggle" DockPanel.Dock="Right" Content="Offsets &amp; addresses" Padding="10,2" ToolTip="Show RVA / token comments and field offsets" Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+        <ToggleButton Name="BodyToggle" DockPanel.Dock="Right" Content="Method bodies" Padding="10,2" Margin="0,0,6,0" ToolTip="Decompile every method body in this type (can be slow for large types)" Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+      </DockPanel>
+    </Border>
+    <c:CodeView x:Name="Code" />
+  </DockPanel>
+</UserControl>

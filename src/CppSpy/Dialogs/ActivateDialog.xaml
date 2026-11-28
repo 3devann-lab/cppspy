@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CppSpy.App.Dialogs.ActivateDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="CPPSpy Pro Access" Width="440" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" xmlns:dialogs="clr-namespace:CppSpy.App.Dialogs;assembly=CppSpy">
+  <StackPanel Margin="16">
+    <StackPanel Name="RequestPanel">
+      <TextBlock Text="Pick a username to request Pro access:" Margin="0,0,0,8" TextWrapping="Wrap" />
+      <TextBox Name="UsernameBox" MinHeight="26" FontFamily="Consolas" />
+      <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Text="3-24 letters, numbers, - or _. This is reserved the moment you request it - someone has to approve the request before it does anything." />
+      <Button Name="RequestButton" Content="Request Access" HorizontalAlignment="Right" Width="130" Margin="0,14,0,0" IsDefault="True" Click="OnRequest" />
+    </StackPanel>
+    <StackPanel Name="PendingPanel" Visibility="Collapsed">
+      <TextBlock Name="PendingText" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+        <Button Content="Use a different username" Margin="0,0,8,0" Click="OnReset" />
+        <Button Name="CheckButton" Content="Check Now" Width="100" IsDefault="True" Click="OnCheck" />
+      </StackPanel>
+    </StackPanel>
+    <TextBlock Name="Hint" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+    <TextBlock Margin="0,12,0,0" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" Text="Requests aren't approved automatically - message tmhmodslmao on Discord to find out how to get Pro." />
+    <Button Content="Close" HorizontalAlignment="Right" Width="90" Margin="0,14,0,0" IsCancel="True" />
+  </StackPanel>
+</Window>

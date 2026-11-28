@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="CppSpy.App.Controls.ExplorerTree" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="clr-namespace:CppSpy.App.ViewModels" xmlns:controls="clr-namespace:CppSpy.App.Controls">
+  <Grid>
+    <TreeView Name="Tree" BorderThickness="0" Background="#00FFFFFF" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel" SelectedItemChanged="OnSelectedItemChanged" MouseDoubleClick="OnDoubleClick" PreviewMouseLeftButtonDown="OnPreviewMouseDown" PreviewKeyDown="OnKeyDown">
+      <ItemsControl.ItemContainerStyle>
+        <Style BasedOn="{StaticResource {x:Type TreeViewItem}}" TargetType="{x:Type TreeViewItem}">
+          <Setter Property="TreeViewItem.IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+          <Setter Property="TreeViewItem.IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+          <Setter Property="MinHeight" Value="22" />
+          <Setter Property="Padding" Value="2,0" />
+          <Style.Triggers>
+            <DataTrigger Value="True" Binding="{Binding IsMultiSelected}">
+              <Setter Property="Background" Value="#4D3B82D6" />
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </ItemsControl.ItemContainerStyle>
+      <FrameworkElement.ContextMenu>
+        <ContextMenu Opened="OnContextMenuOpened">
+          <MenuItem Header="Open" Click="OnMenuOpen" />
+          <MenuItem Header="Copy name" Click="OnMenuCopyName" />
+          <MenuItem Header="Copy address" Click="OnMenuCopyAddress" />
+          <Separator />
+          <MenuItem Name="ExportSelectedItem" Header="Export Selected Scripts..." Click="OnMenuExportSelected" />
+          <Separator Name="ExportSeparator" />
+          <MenuItem Header="Expand all (this level)" Click="OnMenuExpand" />
+          <MenuItem Header="Collapse all" Click="OnMenuCollapseAll" />
+        </ContextMenu>
+      </FrameworkElement.ContextMenu>
+      <FrameworkElement.Resources>
+        <ResourceDictionary>
+          <HierarchicalDataTemplate x:Key="{DataTemplateKey {x:Type vm:ExplorerNodeVm}}" DataType="{x:Type vm:ExplorerNodeVm}" ItemsSource="{Binding Children}">
+            <StackPanel Orientation="Horizontal">
+              <Border Width="16" Height="16" CornerRadius="3" Margin="0,0,6,0" VerticalAlignment="Center" Background="{Binding BadgeBrush}" Visibility="{Binding HasBadge, Converter={StaticResource BoolToCollapsed}}">
+                <TextBlock Foreground="#FFFFFFFF" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Letter}" />
+              </Border>
+              <TextBlock VerticalAlignment="Center" Text="{Binding Title}">
+                <FrameworkElement.Style>
+                  <Style TargetType="{x:Type TextBlock}">
+                    <Style.Triggers>
+                      <DataTrigger Value="True" Binding="{Binding IsGroup}">
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                      </DataTrigger>
+                    </Style.Triggers>
+                  </Style>
+                </FrameworkElement.Style>
+              </TextBlock>
+              <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" FontFamily="{StaticResource MonoFont}" Text="{Binding Detail}" />
+            </StackPanel>
+          </HierarchicalDataTemplate>
+        </ResourceDictionary>
+      </FrameworkElement.Resources>
+    </TreeView>
+    <TextBlock Name="EmptyText" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="12,24" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" />
+  </Grid>
+</UserControl>

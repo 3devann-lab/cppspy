@@ -1,0 +1,35 @@
+namespace CppSpy.Core.Explorer;
+
+public enum NodeKind
+{
+	Group,
+	Page,
+	Assembly,
+	Namespace,
+	Class,
+	StaticClass,
+	Struct,
+	Interface,
+	Enum,
+	Delegate,
+	Method,
+	Constructor,
+	Field,
+	Property,
+	Event,
+	GenericMethod,
+	Script,
+	Function,
+	PltStub,
+	String,
+	Literal,
+	Section,
+	Segment,
+	Import,
+	Export,
+	Library,
+	Jni,
+	Bookmark,
+	Patch,
+	Secret
+}

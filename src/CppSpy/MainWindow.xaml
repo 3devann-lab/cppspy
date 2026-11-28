@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="CppSpy.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:views="clr-namespace:CppSpy.App.Views" xmlns:ctl="clr-namespace:CppSpy.App.Controls" xmlns:local="clr-namespace:CppSpy.App" Title="CPPSpy" Width="1500" Height="900" MinWidth="900" MinHeight="560" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver" Closing="OnClosing" PreviewMouseDown="OnPreviewMouseDown">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_File">
+        <MenuItem Command="ApplicationCommands.Open" Header="_Open Library or APK..." />
+        <MenuItem Command="{x:Static local:AppCommands.OpenProject}" />
+        <MenuItem Name="RecentMenu" Header="Open _Recent" />
+        <Separator />
+        <MenuItem Command="ApplicationCommands.Save" Header="_Save Project" />
+        <MenuItem Command="ApplicationCommands.SaveAs" Header="Save Project _As..." />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.CloseTab}" />
+        <MenuItem Header="E_xit" Click="OnExit" />
+      </MenuItem>
+      <MenuItem Header="_View">
+        <MenuItem Command="{x:Static local:AppCommands.Back}" />
+        <MenuItem Command="{x:Static local:AppCommands.Forward}" />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.ShowTypes}" />
+        <MenuItem Command="{x:Static local:AppCommands.ShowScripts}" />
+        <MenuItem Command="{x:Static local:AppCommands.ShowFunctions}" />
+        <MenuItem Command="{x:Static local:AppCommands.ShowStrings}" />
+        <MenuItem Command="{x:Static local:AppCommands.ShowBinary}" />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.Symbols}" />
+        <MenuItem Command="{x:Static local:AppCommands.Console}" />
+        <MenuItem Name="XRefMenu" Header="Cross-references Panel" IsCheckable="True" IsChecked="True" Click="OnToggleXRefs" />
+        <Separator />
+        <MenuItem Header="Theme">
+          <MenuItem Name="ThemeSystem" Header="Follow System" IsCheckable="True" IsChecked="True" Click="OnTheme" />
+          <MenuItem Name="ThemeLight" Header="Light" IsCheckable="True" Click="OnTheme" />
+          <MenuItem Name="ThemeDark" Header="Dark" IsCheckable="True" Click="OnTheme" />
+        </MenuItem>
+      </MenuItem>
+      <MenuItem Header="_Navigate">
+        <MenuItem Command="{x:Static local:AppCommands.GoToAnything}" />
+        <MenuItem Command="{x:Static local:AppCommands.CommandPalette}" />
+        <MenuItem Command="{x:Static local:AppCommands.Jump}" />
+        <MenuItem Command="{x:Static local:AppCommands.Search}" />
+        <MenuItem Command="{x:Static local:AppCommands.FocusNavigator}" />
+      </MenuItem>
+      <MenuItem Header="_IL2CPP">
+        <MenuItem Command="{x:Static local:AppCommands.LoadMetadata}" />
+        <MenuItem Command="{x:Static local:AppCommands.SaveRepairedMetadata}" />
+        <MenuItem Command="{x:Static local:AppCommands.DeobfuscateMetadata}" />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.ScanAntiCheat}" />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.ExportAllScripts}" />
+        <MenuItem Command="{x:Static local:AppCommands.ExportDump}" />
+        <MenuItem Command="{x:Static local:AppCommands.ExportScript}" />
+        <MenuItem Command="{x:Static local:AppCommands.ExportIda}" />
+        <MenuItem Command="{x:Static local:AppCommands.ExportGhidra}" />
+      </MenuItem>
+      <MenuItem Header="_Analysis">
+        <MenuItem Command="{x:Static local:AppCommands.Cfg}" />
+        <MenuItem Command="{x:Static local:AppCommands.ExportDot}" />
+      </MenuItem>
+      <MenuItem Header="_Tools">
+        <MenuItem Command="{x:Static local:AppCommands.ExportPatched}" />
+        <MenuItem Command="{x:Static local:AppCommands.RevertPatches}" />
+        <Separator />
+        <MenuItem Command="{x:Static local:AppCommands.RunScript}" />
+      </MenuItem>
+      <MenuItem Header="_Pro">
+        <MenuItem Name="ActivateMenuItem" Command="{x:Static local:AppCommands.ActivateLicense}" />
+        <MenuItem Name="DeactivateMenuItem" Command="{x:Static local:AppCommands.DeactivateLicense}" />
+      </MenuItem>
+      <MenuItem Header="_Help">
+        <MenuItem Header="_Keyboard Shortcuts" Click="OnShortcuts" />
+        <MenuItem Header="_About" Click="OnAbout" />
+      </MenuItem>
+    </Menu>
+    <Border DockPanel.Dock="Top" Padding="8,4" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource {x:Static SystemColors.ControlLightBrushKey}}">
+      <StackPanel Orientation="Horizontal">
+        <Button Command="{x:Static local:AppCommands.Back}" ToolTip="Back (Alt+Left)" Width="34" Padding="0,6" Content="" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Button Command="{x:Static local:AppCommands.Forward}" ToolTip="Forward (Alt+Right)" Width="34" Padding="0,6" Margin="3,0,10,0" Content="" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" />
+        <Button Command="ApplicationCommands.Open" ToolTip="Open a library or APK (Ctrl+O)" Padding="12,6" Margin="0,0,3,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock Text="Open" />
+          </StackPanel>
+        </Button>
+        <Button Command="{x:Static local:AppCommands.LoadMetadata}" ToolTip="Attach a global-metadata.dat to name every managed method" Padding="12,6" Margin="0,0,10,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock Text="Metadata" />
+          </StackPanel>
+        </Button>
+        <Button Command="{x:Static local:AppCommands.GoToAnything}" ToolTip="Go to type, method, function or string (Ctrl+P)" Padding="12,6" Margin="0,0,3,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <TextBlock Text="Go to..." />
+          </StackPanel>
+        </Button>
+        <Button Command="{x:Static local:AppCommands.Jump}" ToolTip="Jump to an address (Ctrl+G)" Padding="12,6" Margin="0,0,3,0" Content="Address" />
+        <Button Command="{x:Static local:AppCommands.Console}" ToolTip="C# console (Ctrl+`)" Padding="12,6" Content="Console" />
+      </StackPanel>
+    </Border>
+    <StatusBar DockPanel.Dock="Bottom">
+      <StatusBarItem>
+        <TextBlock Name="StatusFile" Text="No file loaded" />
+      </StatusBarItem>
+      <Separator />
+      <StatusBarItem>
+        <TextBlock Name="StatusArch" />
+      </StatusBarItem>
+      <Separator />
+      <StatusBarItem>
+        <TextBlock Name="StatusIl2Cpp" />
+      </StatusBarItem>
+      <Separator />
+      <StatusBarItem>
+        <TextBlock Name="StatusAddr" FontFamily="{StaticResource MonoFont}" MinWidth="110" />
+      </StatusBarItem>
+      <Separator />
+      <StatusBarItem>
+        <TextBlock Name="StatusProject" />
+      </StatusBarItem>
+      <Separator />
+      <StatusBarItem>
+        <TextBlock Name="StatusState" Text="Ready" />
+      </StatusBarItem>
+      <StatusBarItem HorizontalAlignment="Right">
+        <ProgressBar Name="Busy" Width="140" Height="8" IsIndeterminate="True" Visibility="Collapsed" />
+      </StatusBarItem>
+    </StatusBar>
+    <Border Name="MetaBanner" DockPanel.Dock="Top" Visibility="Collapsed" Padding="12,8" BorderThickness="0,0,0,1" Background="{DynamicResource {x:Static SystemColors.InfoBrushKey}}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Dismiss" Margin="8,0,0,0" Padding="10,3" Click="OnDismissBanner" />
+        <Button DockPanel.Dock="Right" Content="Load global-metadata.dat..." Command="{x:Static local:AppCommands.LoadMetadata}" Padding="12,3" />
+        <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="This is a Unity IL2CPP library. Load its global-metadata.dat to recover every type, method and field name and get a C# view." />
+      </DockPanel>
+    </Border>
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" MinHeight="120" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Name="ConsoleRow" Height="0" />
+      </Grid.RowDefinitions>
+      <Grid Row="0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Name="SidebarColumn" Width="360" MinWidth="200" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" MinWidth="320" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Name="XRefColumn" Width="340" MinWidth="0" />
+        </Grid.ColumnDefinitions>
+        <ctl:SidebarView x:Name="Sidebar" Grid.Column="0" />
+        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#00FFFFFF" />
+        <Grid Column="2">
+          <TabControl Name="Tabs" BorderThickness="0,1,0,0" SelectionChanged="OnTabSelectionChanged" />
+          <views:WelcomeView x:Name="Welcome" />
+        </Grid>
+        <GridSplitter Name="XRefSplitter" Grid.Column="3" Width="5" HorizontalAlignment="Stretch" Background="#00FFFFFF" />
+        <views:XRefPanel x:Name="XRefs" Grid.Column="4" />
+      </Grid>
+      <GridSplitter Name="ConsoleSplitter" Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Background="#00FFFFFF" Visibility="Collapsed" />
+      <views:ConsolePanel x:Name="ConsolePane" Grid.Row="2" />
+    </Grid>
+  </DockPanel>
+</Window>
