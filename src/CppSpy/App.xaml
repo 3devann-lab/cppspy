@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application x:Class="CppSpy.App.App" StartupUri="MainWindow.xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:CppSpy.App" ThemeMode="System">
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+      <local:BoolToHiddenConverter x:Key="BoolToHidden" />
+      <BooleanToVisibilityConverter x:Key="BoolToCollapsed" />
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
