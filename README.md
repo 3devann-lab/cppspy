@@ -31,6 +31,4 @@ To produce a single, self-contained `CppSpy.exe`, as in the released build:
 dotnet publish src/CppSpy -c Release -o publish
 ```
 
-## Source recovery note
 
-This source was recovered by decompiling the released `CppSpy.exe` (v1.0.0) with ILSpy after the original source was lost. The XAML was rebuilt from the compiled BAML. A few spots were cleaned up by hand so the project builds again. The rebuilt assemblies contain the same types as the original release, but comments, local variable names, and original formatting were lost.
